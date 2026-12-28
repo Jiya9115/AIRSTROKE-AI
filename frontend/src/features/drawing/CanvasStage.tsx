@@ -108,8 +108,8 @@ export default function CanvasStage({ onMenu }: { onMenu: (at: Point) => void })
   }, [paint]);
 
   const fit = useCallback(() => {
-    const box = boxRef.current!;
-    useDrawing.getState().set({ view: fitView(useDrawing.getState().doc, box.clientWidth, box.clientHeight) });
+    const box = boxRef.current;
+    if (box) useDrawing.getState().set({ view: fitView(useDrawing.getState().doc, box.clientWidth, box.clientHeight) });
   }, []);
 
   useEffect(() => {
@@ -121,8 +121,9 @@ export default function CanvasStage({ onMenu }: { onMenu: (at: Point) => void })
     const unsubscribe = useDrawing.subscribe(schedule);
     let width = 0;
     const observer = new ResizeObserver(() => {
-      const box = boxRef.current!;
-      const canvas = canvasRef.current!;
+      const box = boxRef.current;
+      const canvas = canvasRef.current;
+      if (!box || !canvas) return; // a resize can be delivered after the page has closed
       const dpr = window.devicePixelRatio || 1;
       canvas.width = box.clientWidth * dpr;
       canvas.height = box.clientHeight * dpr;
