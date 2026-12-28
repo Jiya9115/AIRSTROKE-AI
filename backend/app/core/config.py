@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     sketch_model_path: Path = BACKEND_DIR / "models" / "sketch.onnx"
     sketch_labels_path: Path = BACKEND_DIR / "models" / "sketch_labels.json"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    allowed_hosts: str = "localhost,127.0.0.1,testserver"
     # AI Horde's documented anonymous key. Not a secret; replace with your own for priority.
     ai_horde_api_key: str = "0000000000"
     ai_horde_url: str = "https://aihorde.net/api/v2"
@@ -24,6 +25,10 @@ class Settings(BaseSettings):
     @property
     def origins(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def hosts(self) -> list[str]:
+        return [h.strip() for h in self.allowed_hosts.split(",") if h.strip()]
 
 
 @lru_cache

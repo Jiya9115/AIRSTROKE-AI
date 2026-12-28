@@ -1,9 +1,11 @@
-/** Typed wrapper around the REST API (proxied to FastAPI by Vite). */
+const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+
+/** Typed wrapper around the REST API (proxied to FastAPI by Vite, or configured via VITE_API_URL). */
 export async function api<T>(path: string, init?: { method?: string; body?: unknown; signal?: AbortSignal }): Promise<T> {
   let response: Response;
   const body = init?.body;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_BASE}/api${path}`, {
       method: init?.method ?? (body ? 'POST' : 'GET'),
       signal: init?.signal,
       headers: body && !(body instanceof FormData) ? { 'Content-Type': 'application/json' } : undefined,

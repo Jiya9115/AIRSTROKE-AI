@@ -84,7 +84,10 @@ export async function startTracking(): Promise<void> {
 
 function connect(mine: number): void {
   if (mine !== generation) return;
-  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/tracking`);
+  const wsUrl =
+    import.meta.env.VITE_WS_URL?.trim() ||
+    `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/tracking`;
+  const ws = new WebSocket(wsUrl);
   socket = ws;
   ws.onopen = () => {
     ws.send(JSON.stringify({ type: 'config', config: useSettings.getState().gestures }));
