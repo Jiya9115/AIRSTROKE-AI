@@ -114,12 +114,3 @@ See [docs/gestures.md](docs/gestures.md).
 
 [docs/roadmap.md](docs/roadmap.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## Credits
-
-- Inspired by [Jay-176/AirCanvas](https://github.com/Jay-176/AirCanvas); written from scratch.
-- Hand landmark model: Google MediaPipe (Apache-2.0).
-- Sketch model trained on [Quick, Draw!](https://github.com/googlecreativelab/quickdraw-dataset) data (CC BY 4.0).
-
-## License
-
-[MIT](LICENSE)
