@@ -99,18 +99,3 @@ See [docs/gestures.md](docs/gestures.md).
 | Gestures flicker | Gestures page: raise Debounce or Smoothing |
 | Full screen does not open from a pinch | Browsers require a real click; the slide still fills the window |
 
-## Limitations
-
-- Tested with a simulated webcam built from still hand photos, not yet with a live person. Swipe,
-  pinch and two-hand gestures are covered by unit tests only, so expect to tune thresholds.
-- Poses are rule-based: a hand seen edge-on or heavily tilted toward the camera can be misread.
-- The sketch model knows 33 objects ([list](backend/models/sketch_labels.json)); test accuracy 92.8% on Quick Draw data, lower on unusual drawings.
-- Canvas is large (up to 8000 x 8000), not infinite.
-- While drawing below the top layer, the live preview is slower on very busy canvases.
-- The 3D scene and slide annotations are not saved.
-- Single local user; there is no authentication, so keep the server on 127.0.0.1.
-
-## Roadmap and contributing
-
-[docs/roadmap.md](docs/roadmap.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
-
