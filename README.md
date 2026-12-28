@@ -56,41 +56,7 @@ docs/      architecture, gesture guide, roadmap, screenshots
 scripts/   e2e.py (browser test with a simulated webcam)
 ```
 
-## Requirements
 
-- Python **3.11 or 3.12** (tested on 3.12, Linux)
-- Node.js **20.19+** (tested on 22)
-- A webcam and Chrome, Edge or Firefox
-- Windows 64-bit, Apple Silicon macOS, or Linux. Intel Macs are not supported by the pinned MediaPipe release.
-
-## Install and run
-
-**Windows:** double-click `setup.bat` once, then `start.bat`.
-
-**macOS / Linux:**
-
-```bash
-./setup.sh
-./start.sh
-```
-
-**Manual:**
-
-```bash
-# Terminal 1
-cd backend
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --host 127.0.0.1 --port 8000
-
-# Terminal 2
-cd frontend
-npm ci
-npm run dev
-```
-
-Open <http://localhost:5173>. The camera starts only when you press **Start camera** and allow access.
 
 ## Gestures
 
@@ -109,34 +75,7 @@ Open <http://localhost:5173>. The camera starts only when you press **Start came
 Tips: face the light, keep your hand 40 to 80 cm from the camera, and show your palm to it.
 See [docs/gestures.md](docs/gestures.md).
 
-## Configuration
 
-Copy `.env.example` to `backend/.env` if you need to change anything. **No API key is required.**
-
-| Service | Used for | Key |
-|---|---|---|
-| [AI Horde](https://aihorde.net) | Image generation | Public anonymous key built in; free account optional. Volunteer-run: waits range from seconds to many minutes, and prompts are processed on strangers' computers |
-| [Iconify](https://iconify.design) | Icon search | None. Each icon set has its own licence |
-| [Openverse](https://openverse.org) | Openly licensed photos | None; anonymous use is rate limited |
-
-Optional: LibreOffice (PowerPoint import), `pip install pyautogui` plus
-`ENABLE_EXTERNAL_CONTROL=true` (control PowerPoint or Keynote).
-
-## Database
-
-SQLite is created automatically. To manage the schema with migrations: `cd backend && alembic upgrade head`.
-For PostgreSQL, install `psycopg[binary]`, set `DATABASE_URL`, and run the same command.
-
-## Tests
-
-```bash
-cd backend && pip install -r requirements-dev.txt && python -m pytest -q
-cd frontend && npm test && npm run build
-# With both servers running (npm run preview also works):
-playwright install chromium && python scripts/e2e.py
-```
-
-The browser test animates real hand photos into a fake webcam and checks that an air-drawn stroke appears.
 
 ## Screenshots
 
