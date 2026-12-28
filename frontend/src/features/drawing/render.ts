@@ -37,8 +37,17 @@ export function sprayDots(o: StrokeObject): Point[] {
   const random = seeded(o.id);
   const dots: Point[] = [];
   const radius = o.size * 1.6;
-  for (const [x, y] of o.points) {
-    for (let i = 0; i < 10; i++) {
+  // Spray along the whole path, not only at the sampled points, so fast movement leaves no gaps.
+  const step = Math.max(2, o.size / 2);
+  const path: Point[] = o.points.slice(0, 1);
+  for (let i = 1; i < o.points.length; i++) {
+    const [ax, ay] = o.points[i - 1];
+    const [bx, by] = o.points[i];
+    const parts = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step));
+    for (let k = 1; k <= parts; k++) path.push([ax + ((bx - ax) * k) / parts, ay + ((by - ay) * k) / parts]);
+  }
+  for (const [x, y] of path) {
+    for (let i = 0; i < 12; i++) {
       const a = random() * Math.PI * 2;
       const r = Math.sqrt(random()) * radius;
       dots.push([x + Math.cos(a) * r, y + Math.sin(a) * r]);
@@ -115,7 +124,7 @@ function drawStroke(ctx: CanvasRenderingContext2D, o: StrokeObject) {
       ctx.globalAlpha = o.opacity * 0.38;
       break;
     case 'spray': {
-      const r = Math.max(0.7, o.size / 12);
+      const r = Math.max(0.9, o.size / 7);
       ctx.beginPath();
       for (const [x, y] of sprayDots(o)) ctx.rect(x - r, y - r, r * 2, r * 2);
       ctx.fill();

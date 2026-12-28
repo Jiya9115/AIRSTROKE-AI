@@ -32,7 +32,7 @@ function element(o: DrawObject): string {
     case 'pen':
       return `<g fill="${color}" opacity="${o.opacity}"><path d="${path(penOutline(o.points, o.size))}Z"/><circle cx="${n(o.points[0][0])}" cy="${n(o.points[0][1])}" r="${n(o.size / 2)}"/></g>`;
     case 'spray': {
-      const r = Math.max(0.7, o.size / 12);
+      const r = Math.max(0.9, o.size / 7);
       const dots = sprayDots(o).map(([x, y]) => `M${n(x - r)} ${n(y - r)}h${n(2 * r)}v${n(2 * r)}h${n(-2 * r)}z`);
       return `<path d="${dots.join('')}" fill="${color}" opacity="${o.opacity}"/>`;
     }

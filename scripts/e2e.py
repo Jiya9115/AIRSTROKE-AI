@@ -95,7 +95,7 @@ def mouse_tests(page: Page, shots: Path | None) -> None:
 
     page.get_by_role("button", name="Text", exact=True).click()
     box = page.get_by_label("Drawing canvas").bounding_box()
-    page.mouse.click(box["x"] + box["width"] * 0.62, box["y"] + box["height"] * 0.86)
+    page.mouse.click(box["x"] + box["width"] * 0.62, box["y"] + box["height"] * 0.8)
     page.get_by_label("Text to insert").fill("AIRSTROKE AI")
     page.get_by_label("Text to insert").press("Enter")
     check("text is inserted", objects(page) == 8)
@@ -104,10 +104,9 @@ def mouse_tests(page: Page, shots: Path | None) -> None:
     check("second layer is added", page.get_by_role("button", name="Delete layer").count() == 2)
 
     page.get_by_role("button", name="Pen", exact=True).click()
-    page.get_by_label("Smart shapes while drawing").evaluate("e => e.closest('[hidden]') && null")
     page.get_by_role("button", name="AI assist").click()
     page.get_by_label("Smart shapes while drawing").check()
-    circle = [(0.45 + 0.07 * np.cos(a), 0.2 + 0.11 * np.sin(a)) for a in np.linspace(0, 6.3, 30)]
+    circle = [(0.45 + 0.07 * np.cos(a), 0.34 + 0.09 * np.sin(a)) for a in np.linspace(0, 6.3, 30)]
     drag(page, circle)
     page.wait_for_timeout(1200)
     page.get_by_role("button", name="What did I draw?").click()
