@@ -21,8 +21,11 @@ class HandDetector:
         if not model_path.exists():
             raise DetectorUnavailable(f"Hand model missing at {model_path}. Run: python scripts/download_model.py")
         self._mp = mp
+        base_kwargs: dict = {"model_asset_path": str(model_path)}
+        if hasattr(BaseOptions, "Delegate"):
+            base_kwargs["delegate"] = BaseOptions.Delegate.CPU
         options = vision.HandLandmarkerOptions(
-            base_options=BaseOptions(model_asset_path=str(model_path)),
+            base_options=BaseOptions(**base_kwargs),
             running_mode=vision.RunningMode.VIDEO,
             num_hands=2,
             min_hand_detection_confidence=min_detection,

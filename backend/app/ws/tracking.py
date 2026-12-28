@@ -5,6 +5,7 @@ Server -> client: one "result" (or "error") per frame, so the client can pace it
 """
 import asyncio
 import json
+import logging
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -16,6 +17,7 @@ from app.gestures.definitions import GestureConfig
 from app.gestures.engine import GestureEngine
 from app.tracking.detector import DetectorUnavailable, HandDetector
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 MAX_FRAME_BYTES = 600_000
 
@@ -78,6 +80,12 @@ async def tracking(ws: WebSocket) -> None:
             except ValueError as exc:
                 await ws.send_json({"type": "error", "message": str(exc), "fatal": False})
                 continue
+            except Exception as exc:
+                logger.exception("Tracking frame processing failed")
+                await ws.send_json(
+                    {"type": "error", "message": f"Hand tracking error: {type(exc).__name__}: {exc}", "fatal": True}
+                )
+                break
             result = engine.update(hands, time.monotonic(), aspect)
             result["type"] = "result"
             result["processing_ms"] = round((time.perf_counter() - started) * 1000, 1)
