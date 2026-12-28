@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8
+playwright>=1.49
+# Optional extras:
+# pyautogui        control PowerPoint/Keynote by gesture (also set ENABLE_EXTERNAL_CONTROL=true)
+# torch onnx       retrain the sketch model (scripts/train_sketch.py)
+# psycopg[binary]  use PostgreSQL
